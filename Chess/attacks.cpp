@@ -23,11 +23,10 @@ void Engine::Attacks::generate_pawn_attacks() {
 		U64 attack_mask = 0ULL;
 
 		// capture left
-		attack_mask |= (pawn_location & ~(Bitboard::file_h)) >> 9;
-
+		attack_mask |= (pawn_location & ~(Bitboard::file_a)) >> 9;
 
 		// capture right
-		attack_mask |= (pawn_location & ~(Bitboard::file_a)) >> 7;
+		attack_mask |= (pawn_location & ~(Bitboard::file_h)) >> 7;
 
 		Engine::Attacks::pawn_attacks[0][square] = attack_mask;
 	}
@@ -38,10 +37,10 @@ void Engine::Attacks::generate_pawn_attacks() {
 		U64 attack_mask = 0ULL;
 
 		// capture left
-		attack_mask |= (pawn_location & ~(Bitboard::file_h)) << 7;
+		attack_mask |= (pawn_location & ~(Bitboard::file_a)) << 7;
 
 		// capture right
-		attack_mask |= (pawn_location & ~(Bitboard::file_a)) << 9;
+		attack_mask |= (pawn_location & ~(Bitboard::file_h)) << 9;
 
 		Engine::Attacks::pawn_attacks[1][square] = attack_mask;
 	}
