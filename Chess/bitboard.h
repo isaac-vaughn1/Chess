@@ -1,9 +1,11 @@
 #ifndef BITBOARD_H
 #define BITBOARD_H
 
+#include <bit>
+#include <cstdint>
 #include <iostream>
 
-typedef unsigned __int64 U64;  // bitboard representation
+typedef std::uint64_t U64;  // bitboard representation
 
 namespace Engine {
 	class Bitboard {
@@ -39,10 +41,10 @@ namespace Engine {
 			inline static bool get_bit(U64 bb, int sq) { return bb & (1ULL << sq); }
 
 			// return the number of pieces remaining in the given BB
-			inline static int pop_count(U64 bb) { return __popcnt64(bb); }
+			inline static int pop_count(U64 bb) { return std::popcount(bb); }
 
 			// return the "index" of the given BB's LSB
-			inline static int lsb_index(U64 bb) { return _tzcnt_u64(bb); }
+			inline static int lsb_index(U64 bb) { return std::countr_zero(bb); }
 
 			// clear the LSB
 			inline static void clear_lsb(U64& bb) { return clear_bit(bb, lsb_index(bb)); }

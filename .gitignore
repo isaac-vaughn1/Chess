@@ -6,6 +6,8 @@
 *.VC.opendb
 
 # Build results
+build/
+CMakeUserPresets.json
 bin/
 obj/
 x64/
